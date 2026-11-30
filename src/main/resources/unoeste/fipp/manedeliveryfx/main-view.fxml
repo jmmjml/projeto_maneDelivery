@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+
+
+<BorderPane prefHeight="487.0" prefWidth="781.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.MainController">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="CADASTROS">
+            <items>
+              <MenuItem mnemonicParsing="false" text="PRODUTO" />
+                  <MenuItem mnemonicParsing="false" text="CATEGORIA" />
+                  <MenuItem mnemonicParsing="false" text="MARCA" />
+                  <MenuItem mnemonicParsing="false" text="TIPO DE PAGAMENTO" />
+                  <SeparatorMenuItem mnemonicParsing="false" />
+                  <MenuItem mnemonicParsing="false" text="FECHAR" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="PEDIDOS">
+            <items>
+              <MenuItem mnemonicParsing="false" text="NOVO" />
+                  <MenuItem mnemonicParsing="false" text="GERENCIAR" />
+            </items>
+          </Menu>
+            <Menu mnemonicParsing="false" text="RELATORIOS">
+              <items>
+                <MenuItem mnemonicParsing="false" text="LISTA PREÇOS" />
+              </items>
+            </Menu>
+          <Menu mnemonicParsing="false" text="AJUDA">
+            <items>
+              <MenuItem mnemonicParsing="false" text="SOBRE" />
+                  <MenuItem mnemonicParsing="false" text="TOPICOS" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+</BorderPane>
