@@ -24,7 +24,6 @@
           <TableColumn fx:id="coNome" prefWidth="75.0" text="Nome" />
             <TableColumn fx:id="coCategoria" maxWidth="125.0" minWidth="75.0" prefWidth="125.0" text="Categoria" />
             <TableColumn fx:id="coPreco" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Preço" />
-            <TableColumn fx:id="coVolume" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Volume" />
             <TableColumn fx:id="coMarca" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Marca" />
             <TableColumn fx:id="coEstoque" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Estoque" />
         </columns>
