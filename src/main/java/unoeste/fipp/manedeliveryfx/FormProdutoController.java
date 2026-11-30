@@ -67,10 +67,11 @@ public class FormProdutoController implements Initializable {
 
     @FXML
     void btConfirmar(ActionEvent event) {
+        spEstoque.commitValue();
         Produto produto= new Produto();
         produto.setNome(tfNome.getText());
         produto.setEstoque(spEstoque.getValue());
-        produto.setPreco(Double.parseDouble(tfPreco.getText().replace(",",".")));
+        produto.setPreco(Double.parseDouble(tfPreco.getText().replace(".","").replace(",",".")));
         produto.setCategoria(cbCategoria.getValue());
         produto.setMarca(cbMarca.getValue());
         ProdutoDal produtoDal = new ProdutoDal();
@@ -78,19 +79,17 @@ public class FormProdutoController implements Initializable {
             List<Produto> produtos = produtoDal.get("UPPER(pro_nome) LIKE UPPER('"+produto.getNome()+"')");
             if(!produtos.isEmpty()){
                 Produto p = produtos.getFirst();
-                if (p.getNome().equals(produto.getNome())) {
-                    p.setEstoque(p.getEstoque()+produto.getEstoque());
-                    if(!produtoDal.alterar(p)) {
-                        System.out.println(SingletonDB.getConexao().getMensagemErro());
-                        TabelaProdutoController.produtoSelecionado = null;
-                    }
+                produto.setEstoque(p.getEstoque()+produto.getEstoque());
+                if(!produtoDal.alterar(produto)) {
+                    System.out.println(SingletonDB.getConexao().getMensagemErro());
                 }
+                TabelaProdutoController.produtoSelecionado = null;
             } else if(TabelaProdutoController.produtoSelecionado!=null) {
                 produto.setId(Integer.parseInt(tfId.getText()));
                 if(!produtoDal.alterar(produto)) {
                     System.out.println(SingletonDB.getConexao().getMensagemErro());
-                    TabelaProdutoController.produtoSelecionado = null;
                 }
+                TabelaProdutoController.produtoSelecionado = null;
             }else {
                 if(!produtoDal.gravar(produto))
                     System.out.println(SingletonDB.getConexao().getMensagemErro());
@@ -102,10 +101,10 @@ public class FormProdutoController implements Initializable {
                 erros += "- Preencha o nome do produto\n";
             }
             if (produto.getEstoque()<=0) {
-                erros += "- Estoque deve ser menor que zero\n";
+                erros += "- Estoque deve ser maior que zero\n";
             }
             if (produto.getPreco()<=0) {
-                erros += "- Preço deve ser menor que zero\n";
+                erros += "- Preço deve ser maior que zero\n";
             }
             if (produto.getMarca()==null) {
                 erros += "- Marca deve ser escolhida\n";

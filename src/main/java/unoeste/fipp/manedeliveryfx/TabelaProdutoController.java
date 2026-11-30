@@ -55,7 +55,7 @@ public class TabelaProdutoController implements Initializable {
         Stage stage = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(ManeDeliveryFX.class.getResource("form-produto-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Nova Produto");
+        stage.setTitle("Novo Produto");
         stage.setScene(scene);
         //config obrigatoria para janelas secundárias que não pode ficar atrás (como a de escolha de arquivos do chorme)
         stage.initModality(Modality.APPLICATION_MODAL);

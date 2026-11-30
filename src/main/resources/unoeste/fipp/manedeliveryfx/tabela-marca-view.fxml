@@ -13,7 +13,7 @@
    <children>
       <HBox alignment="CENTER" prefHeight="68.0" prefWidth="866.0" spacing="18.0" style="-fx-background-color: #232325;">
          <children>
-            <TextField fx:id="tfPesquisar" alignment="CENTER" prefHeight="25.0" prefWidth="443.0" promptText="Digite parte do nome da categoria" style="-fx-background-color: #E0E0E0;" />
+            <TextField fx:id="tfPesquisar" alignment="CENTER" prefHeight="25.0" prefWidth="443.0" promptText="Digite parte do nome da marca" style="-fx-background-color: #E0E0E0;" />
             <Button mnemonicParsing="false" onAction="#onPesquisar" style="-fx-background-color: #f7c626;" text="Pesquisar" />
             <Button mnemonicParsing="false" onAction="#onNovo" style="-fx-background-color: #f7c626;" text="Novo" />
          </children>
