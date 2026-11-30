@@ -43,13 +43,27 @@ public class MainController {
     }
 
     @FXML
-    void onNovoPedido(ActionEvent event) {
-
+    void onNovoPedido(ActionEvent event) throws Exception {
+        Stage stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(ManeDeliveryFX.class.getResource("form-pedido-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setTitle("Novo Pedido");
+        stage.setScene(scene);
+        //config obrigatoria para janelas secundárias que não pode ficar atrás (como a de escolha de arquivos do chorme)
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.showAndWait();
     }
 
     @FXML
-    void onProduto(ActionEvent event) {
-
+    void onProduto(ActionEvent event) throws Exception {
+        Stage stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(ManeDeliveryFX.class.getResource("tabela-produto-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setTitle("Gerenciamento de Produtos");
+        stage.setScene(scene);
+        //config obrigatoria para janelas secundárias que não pode ficar atrás (como a de escolha de arquivos do chorme)
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.showAndWait();
     }
 
     @FXML

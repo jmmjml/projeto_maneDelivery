@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<VBox prefHeight="864.0" prefWidth="818.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.formPedidoController">
+   <children>
+      <AnchorPane prefHeight="204.0" prefWidth="818.0" style="-fx-background-color: gray;">
+         <children>
+            <Label layoutX="14.0" layoutY="14.0" text="ID" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="tfID" layoutX="14.0" layoutY="31.0" prefHeight="25.0" prefWidth="50.0" />
+            <Label layoutX="72.0" layoutY="14.0" text="Nome do Cliente" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="tfNome" layoutX="72.0" layoutY="31.0" prefHeight="25.0" prefWidth="530.0" />
+            <Label layoutX="610.0" layoutY="14.0" text="date" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <DatePicker fx:id="dpData" layoutX="610.0" layoutY="31.0" prefHeight="25.0" prefWidth="196.0" />
+            <Label layoutX="14.0" layoutY="143.0" text="Telefone" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="tfFone" layoutX="14.0" layoutY="160.0" prefHeight="25.0" prefWidth="190.0" />
+            <Label layoutX="14.0" layoutY="79.0" text="CEP" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="tfCEP" layoutX="14.0" layoutY="96.0" prefHeight="25.0" prefWidth="88.0" />
+            <Label layoutX="110.0" layoutY="79.0" text="Numero da Casa" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="tfNumero" layoutX="110.0" layoutY="96.0" prefHeight="25.0" prefWidth="95.0" />
+            <Label layoutX="212.0" layoutY="79.0" text="Localização" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="tfLocal" layoutX="212.0" layoutY="96.0" prefHeight="25.0" prefWidth="593.0" />
+            <Label layoutX="213.0" layoutY="143.0" text="Tipo de pagamento" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="cbTPagto" layoutX="213.0" layoutY="160.0" prefWidth="150.0" />
+            <Label layoutX="610.0" layoutY="143.0" text="Valor do pedido R$" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <Label fx:id="lbValorPedido" alignment="CENTER_RIGHT" layoutX="610.0" layoutY="164.0" prefHeight="35.0" prefWidth="196.0" text="0,00" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <BorderPane prefHeight="364.0" prefWidth="818.0" />
+      <TableView prefHeight="301.0" prefWidth="1000.0">
+        <columns>
+          <TableColumn prefWidth="75.0" text="C1" />
+          <TableColumn prefWidth="75.0" text="C2" />
+        </columns>
+      </TableView>
+   </children>
+</VBox>

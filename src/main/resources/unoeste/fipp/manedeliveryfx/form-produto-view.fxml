@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="446.0" prefWidth="812.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.FormProdutoController">
+   <children>
+      <Label layoutX="35.0" layoutY="47.0" text="ID">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="tfId" layoutX="35.0" layoutY="64.0" prefHeight="25.0" prefWidth="89.0" />
+      <Label layoutX="35.0" layoutY="105.0" text="Nome">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="tfNome" layoutX="35.0" layoutY="122.0" prefHeight="25.0" prefWidth="716.0" />
+      <Button layoutX="224.0" layoutY="391.0" mnemonicParsing="false" onAction="#btConfirmar" prefHeight="40.0" prefWidth="135.0" style="-fx-background-color: royalblue;" text="Confirmar" textFill="WHITE" />
+      <Button layoutX="427.0" layoutY="391.0" mnemonicParsing="false" onAction="#btCancelar" prefHeight="40.0" prefWidth="135.0" style="-fx-background-color: salmon;" text="Cancelar" textFill="WHITE" />
+      <Label layoutX="35.0" layoutY="164.0" text="Categoria">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="35.0" layoutY="225.0" text="Preço">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="tfPreco" layoutX="35.0" layoutY="242.0" prefHeight="25.0" prefWidth="350.0" />
+      <Label layoutX="401.0" layoutY="225.0" text="Volume">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="tfVolume" layoutX="401.0" layoutY="242.0" prefHeight="25.0" prefWidth="350.0" />
+      <Label layoutX="35.0" layoutY="285.0" text="Marca">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="401.0" layoutY="285.0" text="Estoque">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="cbCategoria" layoutX="35.0" layoutY="181.0" prefHeight="25.0" prefWidth="716.0" />
+      <ComboBox fx:id="cbMarca" layoutX="35.0" layoutY="302.0" prefHeight="25.0" prefWidth="350.0" />
+      <Spinner fx:id="spEstoque" layoutX="401.0" layoutY="302.0" prefHeight="25.0" prefWidth="350.0" />
+   </children>
+</AnchorPane>

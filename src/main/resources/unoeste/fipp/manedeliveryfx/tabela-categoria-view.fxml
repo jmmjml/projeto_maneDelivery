@@ -11,7 +11,7 @@
 
 <VBox prefHeight="686.0" prefWidth="866.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.TabelaCategoriaController">
    <children>
-      <HBox alignment="CENTER" prefHeight="49.0" prefWidth="866.0" spacing="18.0" style="-fx-background-color: #121212;">
+      <HBox alignment="CENTER" prefHeight="49.0" prefWidth="866.0" spacing="18.0" style="-fx-background-color: #feb900;">
          <children>
             <TextField fx:id="tfPesquisar" alignment="CENTER" prefHeight="25.0" prefWidth="443.0" promptText="Digite parte do nome da categoria" />
             <Button mnemonicParsing="false" onAction="#onPesquisar" style="-fx-background-color: #fff;" text="Pesquisar" />
