@@ -38,8 +38,15 @@ public class MainController {
     }
 
     @FXML
-    void onMarca(ActionEvent event) {
-
+    void onMarca(ActionEvent event) throws Exception {
+        Stage stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(ManeDeliveryFX.class.getResource("tabela-marca-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setTitle("Gerenciamento de Marcas");
+        stage.setScene(scene);
+        //config obrigatoria para janelas secundárias que não pode ficar atrás (como a de escolha de arquivos do chorme)
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.showAndWait();
     }
 
     @FXML

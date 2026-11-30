@@ -22,7 +22,7 @@ public class TabelaCategoriaController {
         Stage stage = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(ManeDeliveryFX.class.getResource("form-categoria-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Nova Categorias");
+        stage.setTitle("Nova Categoria");
         stage.setScene(scene);
         //config obrigatoria para janelas secundárias que não pode ficar atrás (como a de escolha de arquivos do chorme)
         stage.initModality(Modality.APPLICATION_MODAL);
