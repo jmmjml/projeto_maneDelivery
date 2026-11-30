@@ -78,4 +78,23 @@ public class ProdutoDal implements IDAL<Produto> {
         } catch (Exception e) {}
         return produtoList;
     }
+
+    public List<Produto> getTudoOrd(String filtro) {
+        List<Produto> produtoList=new ArrayList<>();
+        String sql="SELECT * FROM produto";
+        if(!filtro.isEmpty())
+            sql+=" ORDER BY "+filtro;
+        ResultSet rs=SingletonDB.getConexao().consultar(sql);
+        try {
+            while (rs.next()) {
+                Produto produto = new Produto(rs.getInt("pro_id"), rs.getString("pro_nome"),
+                        rs.getDouble("pro_preco"), rs.getInt("pro_estoque"),
+                        new CategoriaDal().get(rs.getInt("cat_id")),
+                        new MarcaDal().get(rs.getInt("mar_id")));
+
+                produtoList.add(produto);
+            }
+        } catch (Exception e) {}
+        return produtoList;
+    }
 }

@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="487.0" prefWidth="781.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.MainController">
+<BorderPane prefHeight="487.0" prefWidth="781.0" style="-fx-background-color: #363636; -fx-background-image: fundoloja.jpg;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.MainController">
    <top>
       <VBox prefHeight="58.0" prefWidth="781.0" BorderPane.alignment="CENTER">
          <children>
-            <MenuBar>
+            <MenuBar style="-fx-background-color: #f7c626;">
               <menus>
                 <Menu mnemonicParsing="false" text="CADASTROS">
                   <items>
@@ -34,7 +40,9 @@
                 </Menu>
                   <Menu mnemonicParsing="false" text="RELATORIOS">
                     <items>
-                      <MenuItem mnemonicParsing="false" onAction="#onListaPreco" text="LISTA PREÇOS" />
+                        <MenuItem mnemonicParsing="false" onAction="#onRelPedido" text="RELATORIO PEDIDO" />
+                      <MenuItem mnemonicParsing="false" onAction="#onListaPreco" text="RELATORIO PREÇOS" />
+                        <MenuItem mnemonicParsing="false" onAction="#onPedidoData" text="RELATORIO PEDIDO POR DATA" />
                     </items>
                   </Menu>
                 <Menu mnemonicParsing="false" text="AJUDA">
@@ -45,15 +53,71 @@
                 </Menu>
               </menus>
             </MenuBar>
-            <ToolBar prefHeight="40.0" prefWidth="200.0">
+            <ToolBar prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #232325;">
               <items>
-                <Button mnemonicParsing="false" text="Button" />
+                <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onProduto" style="-fx-background-color: #f7c626;" text="Ver Produtos" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets></Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onNovoPedido" style="-fx-background-color: #f7c626;" text="Novo Pedido" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets></Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onGerenciarPedido" style="-fx-background-color: #f7c626;" text="Ver Pedidos" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets></Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onMarca" style="-fx-background-color: #f7c626;" text="Ver Marcas" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets></Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onCategoria" style="-fx-background-color: #f7c626;" text="Ver Categorias" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onTipoPagamento" style="-fx-background-color: #f7c626;" text="Ver Tipos de Pagamento" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets left="8.0" right="8.0" />
+                     </opaqueInsets>
+                  </Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onTopicos" style="-fx-background-color: #f7c626;" text="Tópicos" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Button>
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onSobre" style="-fx-background-color: #f7c626;" text="Sobre" textFill="#363636">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Button>
               </items>
+               <opaqueInsets>
+                  <Insets left="8.0" right="8.0" />
+               </opaqueInsets>
             </ToolBar>
          </children>
       </VBox>
    </top>
    <bottom>
-      <HBox prefHeight="40.0" prefWidth="781.0" BorderPane.alignment="CENTER" />
+      <HBox alignment="CENTER" prefHeight="40.0" prefWidth="781.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="lbEntregar" alignment="CENTER" text="Há x pedidos ainda não entregues" textFill="#f7c626">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+         </children></HBox>
    </bottom>
+   <center>
+      <StackPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="318.0" fitWidth="441.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@img/logo.png" />
+               </image>
+            </ImageView>
+         </children>
+      </StackPane>
+   </center>
 </BorderPane>

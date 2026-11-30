@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#232325">
+  <title>Tópicos | Mané Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mané Delivery - início">
+      <img src="assets/logo.png" alt="Logo Mané Delivery">
+      <span class="brand-caption">CENTRAL DE AJUDA</span>
+    </a>
+    <span class="top-label"><span class="status-dot"></span> GUIA DO SISTEMA</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> MANÉ DELIVERY • TÓPICOS</div>
+      <h1>Como podemos <span>ajudar?</span></h1>
+      <p>Encontre respostas rápidas para utilizar o sistema Mané Delivery no dia a dia.</p>
+      <label class="search-wrap" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Pesquise por pedidos, produtos, relatórios..."
+          autocomplete="off">
+        <kbd>⌕</kbd>
+      </label>
+      <div class="quick-stats"><span><strong id="topicCount">24</strong> respostas</span><i></i><span>Organizadas por
+          assunto</span></div>
+    </section>
+
+    <section class="help-layout">
+      <aside class="sidebar">
+        <p class="sidebar-title">NAVEGAR POR TÓPICO</p>
+        <button class="nav-item active" data-filter="todos"><span class="nav-icon">✦</span> Todos os tópicos <span
+            class="nav-count">23</span></button>
+        <button class="nav-item" data-filter="inicio"><span class="nav-icon">⌂</span> Primeiros passos</button>
+        <button class="nav-item" data-filter="cadastros"><span class="nav-icon">▦</span> Cadastros</button>
+        <button class="nav-item" data-filter="pedidos"><span class="nav-icon">▤</span> Pedidos</button>
+        <button class="nav-item" data-filter="produtos"><span class="nav-icon">◈</span> Produtos e estoque</button>
+        <button class="nav-item" data-filter="relatorios"><span class="nav-icon">▥</span> Relatórios</button>
+        <div class="sidebar-tip">
+          <span class="tip-icon">💡</span>
+          <strong>Dica rápida</strong>
+          <p>Não encontrou o que procura? Use a busca acima com uma palavra-chave.</p>
+        </div>
+      </aside>
+
+      <section class="faq-area">
+        <div class="section-heading">
+          <div><span class="section-kicker">CENTRAL DE CONHECIMENTO</span>
+            <h2 id="sectionTitle">Todos os tópicos</h2>
+          </div>
+          <button class="expand-all" id="expandAll">Expandir tudo <span>＋</span></button>
+        </div>
+        <div id="faqList" class="faq-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span>⌕</span>
+          <h3>Nenhum tópico encontrado</h3>
+          <p>Tente buscar por outro termo ou escolha uma categoria.</p>
+          <button id="clearSearch">Limpar busca</button>
+        </div>
+        <div class="contact-strip">
+          <div class="contact-symbol">?</div>
+          <div><strong>Ainda ficou com dúvida?</strong>
+            <p>Consulte os tópicos relacionados ou peça ajuda à equipe responsável pelo sistema.</p>
+          </div>
+          <span class="contact-arrow">→</span>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer><span>© 2026 <b>Mané Delivery</b></span><span>Feito para facilitar seu atendimento <i>♥</i></span></footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

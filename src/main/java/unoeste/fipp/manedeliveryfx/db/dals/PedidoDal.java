@@ -64,9 +64,9 @@ public class PedidoDal implements IDAL<Pedido> {
         SingletonDB.getConexao().manipular(deleteSql);
 
         boolean result = SingletonDB.getConexao().manipular(sql);
-
-        for (Pedido.Item item : entidade.getItens()) {
-            String itemSql = String.format("INSERT INTO item (pro_id, ped_id, it_quant, it_valor) VALUES (%d, %d, %d, %.2f)",
+        List<Pedido.Item> lista = entidade.getItens();
+        for (Pedido.Item item : lista) {
+            String itemSql = String.format(Locale.US,"INSERT INTO item (pro_id, ped_id, it_quant, it_valor) VALUES (%d, %d, %d, %.2f)",
                     item.produto().getId(), entidade.getId(), item.quantidade(), item.valor());
             SingletonDB.getConexao().manipular(itemSql);
         }

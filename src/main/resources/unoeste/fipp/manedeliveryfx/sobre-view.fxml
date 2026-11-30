@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="948.0" style="-fx-background-color: #232325;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="unoeste.fipp.manedeliveryfx.SobreController">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <Label alignment="CENTER" layoutX="40.0" layoutY="158.0" prefHeight="42.0" prefWidth="292.0" text="Sobre o Mané Delivery" textFill="#f7c626" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="21.0" />
+               </font>
+            </Label>
+            <HBox alignment="BOTTOM_CENTER" layoutY="-32.0" prefHeight="175.0" prefWidth="950.0">
+               <children>
+                  <ImageView fitHeight="143.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@img/logo.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+      <HBox alignment="CENTER" prefHeight="249.0" prefWidth="948.0">
+         <children>
+            <Label alignment="CENTER" prefHeight="242.0" prefWidth="801.0" text="O Mané Delivery é um sistema desenvolvido pelos alunos João Vitor e José Miguel, durante as aulas de Ferramentas Computacionais. O projeto foi criado com o objetivo de oferecer uma plataforma prática e acessível para facilitar os pedidos e a entrega de produtos, proporcionando uma experiência simples, rápida e eficiente aos usuários. Este sistema representa a aplicação dos conhecimentos adquiridos em sala de aula, unindo criatividade, tecnologia e trabalho em equipe para desenvolver uma solução que busca atender às necessidades dos clientes. Mané Delivery - praticidade, agilidade e qualidade em um só lugar!" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font size="17.0" />
+               </font>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Button fx:id="btFechar" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onFechar" prefHeight="43.0" prefWidth="103.0" style="-fx-background-color: dc2626;" text="Fechar" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

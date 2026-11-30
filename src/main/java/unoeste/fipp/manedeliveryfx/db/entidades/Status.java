@@ -21,6 +21,11 @@ public class Status {
         this(0, "", "", false);
     }
 
+    @Override
+    public String toString() {
+        return descricao;
+    }
+
     // Getters e Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

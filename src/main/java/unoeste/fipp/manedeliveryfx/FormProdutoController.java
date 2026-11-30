@@ -5,10 +5,8 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.layout.Border;
 import unoeste.fipp.manedeliveryfx.db.dals.CategoriaDal;
 import unoeste.fipp.manedeliveryfx.db.dals.MarcaDal;
 import unoeste.fipp.manedeliveryfx.db.dals.ProdutoDal;
@@ -18,6 +16,7 @@ import unoeste.fipp.manedeliveryfx.db.entidades.Produto;
 import unoeste.fipp.manedeliveryfx.db.util.SingletonDB;
 
 import java.net.URL;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -37,7 +36,7 @@ public class FormProdutoController implements Initializable {
         tfId.setText("0");
         tfId.setEditable(false);
         MaskFieldUtil.monetaryField(tfPreco);
-        spEstoque.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0,250,1));
+        spEstoque.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1,250,1));
         spEstoque.setEditable(true);
         carregarComboBox();
         if(TabelaProdutoController.produtoSelecionado!=null){//alteração
@@ -75,16 +74,50 @@ public class FormProdutoController implements Initializable {
         produto.setCategoria(cbCategoria.getValue());
         produto.setMarca(cbMarca.getValue());
         ProdutoDal produtoDal = new ProdutoDal();
-        if(TabelaProdutoController.produtoSelecionado!=null) {
-            if(produtoDal.gravar(produto))
-                System.out.println(SingletonDB.getConexao().getMensagemErro());
-
+        if(!produto.getNome().isEmpty() && produto.getEstoque()>0 && produto.getMarca()!=null && produto.getCategoria()!=null && produto.getPreco() >0){
+            List<Produto> produtos = produtoDal.get("UPPER(pro_nome) LIKE UPPER('"+produto.getNome()+"')");
+            if(!produtos.isEmpty()){
+                Produto p = produtos.getFirst();
+                if (p.getNome().equals(produto.getNome())) {
+                    p.setEstoque(p.getEstoque()+produto.getEstoque());
+                    if(!produtoDal.alterar(p)) {
+                        System.out.println(SingletonDB.getConexao().getMensagemErro());
+                        TabelaProdutoController.produtoSelecionado = null;
+                    }
+                }
+            } else if(TabelaProdutoController.produtoSelecionado!=null) {
+                produto.setId(Integer.parseInt(tfId.getText()));
+                if(!produtoDal.alterar(produto)) {
+                    System.out.println(SingletonDB.getConexao().getMensagemErro());
+                    TabelaProdutoController.produtoSelecionado = null;
+                }
+            }else {
+                if(!produtoDal.gravar(produto))
+                    System.out.println(SingletonDB.getConexao().getMensagemErro());
+            }
+            tfNome.getScene().getWindow().hide();
         }else {
-            produto.setId(Integer.parseInt(tfId.getText()));
-            if(produtoDal.alterar(produto))
-                System.out.println(SingletonDB.getConexao().getMensagemErro());
+            String erros ="Foram encontrados os seguintes problemas a serem resolvidos:\n";
+            if (tfNome.getText().isEmpty()) {
+                erros += "- Preencha o nome do produto\n";
+            }
+            if (produto.getEstoque()<=0) {
+                erros += "- Estoque deve ser menor que zero\n";
+            }
+            if (produto.getPreco()<=0) {
+                erros += "- Preço deve ser menor que zero\n";
+            }
+            if (produto.getMarca()==null) {
+                erros += "- Marca deve ser escolhida\n";
+            }
+            if (produto.getCategoria()==null) {
+                erros += "- Categoria deve ser escolhida\n";
+            }
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setContentText(erros);
+            alert.showAndWait();
         }
-        tfNome.getScene().getWindow().hide();
+
     }
 
 
